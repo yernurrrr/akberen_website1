@@ -1,0 +1,3362 @@
+/*
+ * CSS для футуристичного сайта КФ "АҚ БЕРЕН"
+ * (На основе JPEG-макетов)
+ */
+
+/* 1. Шрифты (подключены в HTML) */
+
+/* 2. Переменные :root */
+:root {
+    --font-heading: 'Exo 2', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --color-dark-bg: #0a0b1a;       /* Очень темный синий */
+    --color-card-bg: rgba(15, 20, 40, 0.5); /* Полупрозрачный темный */
+    --color-card-bg-dark: rgba(10, 11, 26, 0.7); /* Еще темнее для услуг */
+
+    --color-primary: #ff6600;       /* Яркий оранжевый */
+    --color-primary-glow: rgba(255, 102, 0, 0.5);
+
+    --color-secondary: #00e0ff;     /* Яркий циан */
+    --color-accent-purple: #9b59b6; /* Фиолетовый для градиента */
+
+    --color-text: #e0e0e0;
+    --color-text-muted: #a0a0a0;
+    --color-heading: #ffffff;
+
+    --shadow-glow: 0 0 15px var(--color-primary-glow);
+
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+
+    --container-width: 1200px;
+}
+
+/* 3. Базовые стили и сброс */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-dark-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+
+    /* РАЗРАБОТЧИКУ: Замените 'assets/bg/main-bg.jpg' на фон из макетов */
+    background: linear-gradient(rgba(10, 11, 26, 0.97), rgba(10, 11, 26, 0.97)),
+                url('../assets/bg/main-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+img, picture, svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--color-primary);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.4rem; }
+p {
+    margin-bottom: 1rem;
+    color: var(--color-text-muted);
+}
+ul { list-style: none; }
+
+/* 4. Утилиты */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.text-center {
+    text-align: center;
+}
+.section {
+    padding: 4rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-title {
+    margin-bottom: 0.5rem;
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    text-transform: none;
+}
+/* Декоративные линии */
+.section-decorator {
+    width: 100px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 1rem auto 0;
+    box-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+/* 5. Компоненты */
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all var(--transition-speed);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-primary {
+    background: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.btn-primary:hover {
+    background: var(--color-primary);
+    color: var(--color-dark-bg);
+    box-shadow: var(--shadow-glow);
+}
+.btn-gradient {
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent-purple));
+    color: var(--color-heading);
+    border: none;
+}
+.btn-gradient:hover {
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- Карточки --- */
+.card-glow {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    box-shadow: var(--shadow-glow);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    backdrop-filter: blur(5px);
+    transition: all var(--transition-speed);
+    height: 100%; /* Для гридов */
+}
+.card-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px var(--color-primary-glow);
+}
+.card-title {
+    color: var(--color-heading);
+}
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+}
+.icon-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px var(--color-primary-glow));
+}
+.icon-svg-small {
+    width: 40px;
+    height: 40px;
+    opacity: 0.5;
+}
+
+/* --- Стилизованный список (для about.html) --- */
+.styled-list {
+    list-style: none;
+    padding-left: 0;
+}
+.styled-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+}
+.styled-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* --- Сетка --- */
+.grid-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+.columns-2 { grid-template-columns: repeat(2, 1fr); }
+.columns-3 { grid-template-columns: repeat(3, 1fr); }
+.columns-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* --- Шапка (Header) --- */
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 11, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+.logo:hover {
+    color: var(--color-heading);
+}
+.logo-img {
+    height: 40px;
+    width: 40px;
+    background: var(--color-secondary);
+    border-radius: 4px;
+    padding: 5px;
+}
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+}
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.5rem 0;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width var(--transition-speed);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+/* --- Бургер-меню --- */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+    padding: 0.5rem;
+}
+.burger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--color-heading);
+    margin: 5px 0;
+    transition: all 0.4s ease;
+}
+
+/* --- Подвал (Footer) --- */
+.footer {
+    background-color: #05060d;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid rgba(255, 102, 0, 0.3);
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.footer-column h4 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+.footer-column p {
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    word-break: break-word; /* Для email */
+}
+.footer-column .slogan {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-top: 1rem;
+}
+.footer-nav li {
+    margin-bottom: 0.5rem;
+}
+.footer-nav a {
+    color: var(--color-text-muted);
+}
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
+.social-links-footer a {
+    display: inline-block;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+/* 6. Стили для страниц */
+
+/* --- Главная (index.html) --- */
+.hero {
+    height: 90vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+.hero-content {
+    max-width: 800px;
+}
+.hero-title {
+    font-size: 3.5rem;
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+}
+.social-links-hero {
+    margin-top: 2rem;
+}
+.social-links-hero .slogan {
+    color: var(--color-primary);
+    margin: 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* --- О Компании (about.html) --- */
+.card-history {
+    text-align: center;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+}
+.card-history h3 {
+    color: var(--color-secondary);
+}
+
+/* --- Услуги (services.html) --- */
+.card-service-dark {
+    background: var(--color-card-bg-dark);
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+.card-service-dark:hover {
+    box-shadow: 0 0 25px rgba(0, 224, 255, 0.5);
+}
+.card-service-dark .card-icon-bottom {
+    margin-top: auto; /* Прижимает иконку к низу */
+    padding-top: 1rem;
+}
+
+/* --- Автопарк (machines.html) --- */
+.fleet-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+}
+.fleet-featured-img img {
+    max-height: 400px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));
+}
+.fleet-featured-desc h3 {
+    color: var(--color-primary);
+}
+.fleet-featured-desc ul {
+    list-style: none;
+    padding-left: 0;
+}
+.fleet-featured-desc li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.fleet-featured-desc li::before {
+    content: '✓';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+}
+.fleet-featured-desc li strong {
+    color: var(--color-text);
+}
+.card-machine {
+    padding: 0;
+    overflow: hidden;
+    text-decoration: none;
+}
+.card-machine-img {
+    height: 250px;
+    overflow: hidden;
+}
+.card-machine-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-speed);
+}
+.card-machine:hover .card-machine-img img {
+    transform: scale(1.05);
+}
+.card-machine h4 {
+    padding: 1.5rem;
+    margin: 0;
+    text-align: center;
+    color: var(--color-heading);
+}
+
+/* --- Команда (team.html) --- */
+.card-team {
+    text-align: center;
+    padding: 0;
+}
+.card-team-img {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+.card-team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.card-team-name {
+    margin-top: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
+}
+.card-team-title {
+    color: var(--color-text);
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.card-team-social {
+    padding: 1.5rem 0;
+}
+.card-team-social a {
+    font-size: 1.2rem;
+    margin: 0 0.75rem;
+    color: var(--color-text-muted);
+}
+.card-team-social a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- Контакты (contact.html) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: var(--shadow-glow);
+}
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.contact-details-card p {
+    margin-bottom: 0.5rem;
+}
+.social-links-contact a {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: var(--color-text-muted);
+}
+.office-map-card {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+    min-height: 400px;
+}
+.office-map-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+}
+
+/* --- Галерея (gallery.html Lightbox) --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9990;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.5s;
+}
+.lightbox.active {
+    display: block;
+}
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    height: auto;
+    max-height: 80vh;
+    animation: zoomIn 0.5s;
+}
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 9991;
+}
+.lightbox-close:hover {
+    color: #bbb;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes zoomIn {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+}
+
+/* 7. Адаптивность */
+
+@media (max-width: 1024px) {
+    .columns-3 { grid-template-columns: 1fr 1fr; }
+    .columns-4 { grid-template-columns: 1fr 1fr; }
+    .fleet-featured { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .office-map-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    .columns-2,
+    .columns-3,
+    .columns-4 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Мобильное меню */
+    .nav {
+        position: fixed;
+        top: 80px; /* Под шапкой */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--color-dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 1001;
+    }
+    .nav.active {
+        transform: translateX(0);
+    }
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    .nav-link { font-size: 1.2rem; }
+
+    .burger { display: block; }
+    /* Анимация бургера в "крестик" */
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/*
+ * CSS для футуристичного сайта КФ "АҚ БЕРЕН"
+ * (На основе JPEG-макетов)
+ */
+
+/* 1. Шрифты (подключены в HTML) */
+
+/* 2. Переменные :root */
+:root {
+    --font-heading: 'Exo 2', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --color-dark-bg: #0a0b1a;       /* Очень темный синий */
+    --color-card-bg: rgba(15, 20, 40, 0.5); /* Полупрозрачный темный */
+    --color-card-bg-dark: rgba(10, 11, 26, 0.7); /* Еще темнее для услуг */
+
+    --color-primary: #ff6600;       /* Яркий оранжевый */
+    --color-primary-glow: rgba(255, 102, 0, 0.5);
+
+    --color-secondary: #00e0ff;     /* Яркий циан */
+    --color-accent-purple: #9b59b6; /* Фиолетовый для градиента */
+
+    --color-text: #e0e0e0;
+    --color-text-muted: #a0a0a0;
+    --color-heading: #ffffff;
+
+    --shadow-glow: 0 0 15px var(--color-primary-glow);
+
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+
+    --container-width: 1200px;
+}
+
+/* 3. Базовые стили и сброс */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-dark-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+
+    /* РАЗРАБОТЧИКУ: Замените 'assets/bg/main-bg.jpg' на фон из макетов */
+    background: linear-gradient(rgba(10, 11, 26, 0.97), rgba(10, 11, 26, 0.97)),
+                url('../assets/bg/main-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+img, picture, svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--color-primary);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.4rem; }
+p {
+    margin-bottom: 1rem;
+    color: var(--color-text-muted);
+}
+ul { list-style: none; }
+
+/* 4. Утилиты */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.text-center {
+    text-align: center;
+}
+.section {
+    padding: 4rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-title {
+    margin-bottom: 0.5rem;
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    text-transform: none;
+}
+/* Декоративные линии */
+.section-decorator {
+    width: 100px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 1rem auto 0;
+    box-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+/* 5. Компоненты */
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all var(--transition-speed);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-primary {
+    background: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.btn-primary:hover {
+    background: var(--color-primary);
+    color: var(--color-dark-bg);
+    box-shadow: var(--shadow-glow);
+}
+.btn-gradient {
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent-purple));
+    color: var(--color-heading);
+    border: none;
+}
+.btn-gradient:hover {
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- Карточки --- */
+.card-glow {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    box-shadow: var(--shadow-glow);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    backdrop-filter: blur(5px);
+    transition: all var(--transition-speed);
+    height: 100%; /* Для гридов */
+}
+.card-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px var(--color-primary-glow);
+}
+.card-title {
+    color: var(--color-heading);
+}
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+}
+.icon-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px var(--color-primary-glow));
+}
+.icon-svg-small {
+    width: 40px;
+    height: 40px;
+    opacity: 0.5;
+}
+
+/* --- Стилизованный список (для about.html) --- */
+.styled-list {
+    list-style: none;
+    padding-left: 0;
+}
+.styled-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+}
+.styled-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* --- Сетка --- */
+.grid-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+.columns-2 { grid-template-columns: repeat(2, 1fr); }
+.columns-3 { grid-template-columns: repeat(3, 1fr); }
+.columns-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* --- Шапка (Header) --- */
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 11, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+.logo:hover {
+    color: var(--color-heading);
+}
+.logo-img {
+    height: 40px;
+    width: 40px;
+    background: var(--color-secondary);
+    border-radius: 4px;
+    padding: 5px;
+}
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+}
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.5rem 0;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width var(--transition-speed);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+/* --- Бургер-меню --- */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+    padding: 0.5rem;
+}
+.burger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--color-heading);
+    margin: 5px 0;
+    transition: all 0.4s ease;
+}
+
+/* --- Подвал (Footer) --- */
+.footer {
+    background-color: #05060d;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid rgba(255, 102, 0, 0.3);
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.footer-column h4 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+.footer-column p {
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    word-break: break-word; /* Для email */
+}
+.footer-column .slogan {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-top: 1rem;
+}
+.footer-nav li {
+    margin-bottom: 0.5rem;
+}
+.footer-nav a {
+    color: var(--color-text-muted);
+}
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
+.social-links-footer a {
+    display: inline-block;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+/* 6. Стили для страниц */
+
+/* --- Главная (index.html) --- */
+.hero {
+    height: 90vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+.hero-content {
+    max-width: 800px;
+}
+.hero-title {
+    font-size: 3.5rem;
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+}
+.social-links-hero {
+    margin-top: 2rem;
+}
+.social-links-hero .slogan {
+    color: var(--color-primary);
+    margin: 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* --- О Компании (about.html) --- */
+.card-history {
+    text-align: center;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+}
+.card-history h3 {
+    color: var(--color-secondary);
+}
+
+/* --- Услуги (services.html) --- */
+.card-service-dark {
+    background: var(--color-card-bg-dark);
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+.card-service-dark:hover {
+    box-shadow: 0 0 25px rgba(0, 224, 255, 0.5);
+}
+.card-service-dark .card-icon-bottom {
+    margin-top: auto; /* Прижимает иконку к низу */
+    padding-top: 1rem;
+}
+
+/* --- Автопарк (machines.html) --- */
+.fleet-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    margin-bottom: 2rem; /* Добавлен отступ между блоками */
+}
+.fleet-featured-img img {
+    max-height: 400px;
+    width: 100%; /* Добавлено для отзывчивости */
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));
+}
+.fleet-featured-desc h3 {
+    color: var(--color-primary);
+}
+.fleet-featured-desc ul {
+    list-style: none;
+    padding-left: 0;
+}
+.fleet-featured-desc li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.fleet-featured-desc li::before {
+    content: '✓';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+}
+.fleet-featured-desc li strong {
+    color: var(--color-text);
+}
+
+/* Новый класс для чередования */
+.fleet-featured-alt .fleet-featured-img {
+    order: 2; /* Картинка уходит вправо */
+}
+.fleet-featured-alt .fleet-featured-desc {
+    order: 1; /* Описание уходит влево */
+}
+
+
+/* --- Команда (team.html) --- */
+.card-team {
+    text-align: center;
+    padding: 0;
+}
+.card-team-img {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+.card-team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.card-team-name {
+    margin-top: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
+}
+.card-team-title {
+    color: var(--color-text);
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.card-team-social {
+    padding: 1.5rem 0;
+}
+.card-team-social a {
+    font-size: 1.2rem;
+    margin: 0 0.75rem;
+    color: var(--color-text-muted);
+}
+.card-team-social a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- Контакты (contact.html) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: var(--shadow-glow);
+}
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.contact-details-card p {
+    margin-bottom: 0.5rem;
+}
+.social-links-contact a {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: var(--color-text-muted);
+}
+.office-map-card {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+    min-height: 400px;
+}
+.office-map-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+}
+
+/* --- Галерея (gallery.html Lightbox) --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9990;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.5s;
+}
+.lightbox.active {
+    display: block;
+}
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    height: auto;
+    max-height: 80vh;
+    animation: zoomIn 0.5s;
+}
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 9991;
+}
+.lightbox-close:hover {
+    color: #bbb;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes zoomIn {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+}
+
+/* 7. Адаптивность */
+
+@media (max-width: 1024px) {
+    .columns-3 { grid-template-columns: 1fr 1fr; }
+    .columns-4 { grid-template-columns: 1fr 1fr; }
+    .fleet-featured { grid-template-columns: 1fr; }
+
+    /* Сброс чередования для планшетов */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .office-map-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    .columns-2,
+    .columns-3,
+    .columns-4 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Сброс чередования для мобильных (на всякий случай) */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+
+    /* Мобильное меню */
+    .nav {
+        position: fixed;
+        top: 80px; /* Под шапкой */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--color-dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 1001;
+    }
+    .nav.active {
+        transform: translateX(0);
+    }
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    .nav-link { font-size: 1.2rem; }
+
+    .burger { display: block; }
+    /* Анимация бургера в "крестик" */
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/*
+ * CSS для футуристичного сайта КФ "АҚ БЕРЕН"
+ * (На основе JPEG-макетов)
+ */
+
+/* 1. Шрифты (подключены в HTML) */
+
+/* 2. Переменные :root */
+:root {
+    --font-heading: 'Exo 2', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --color-dark-bg: #0a0b1a;       /* Очень темный синий */
+    --color-card-bg: rgba(15, 20, 40, 0.5); /* Полупрозрачный темный */
+    --color-card-bg-dark: rgba(10, 11, 26, 0.7); /* Еще темнее для услуг */
+
+    --color-primary: #ff6600;       /* Яркий оранжевый */
+    --color-primary-glow: rgba(255, 102, 0, 0.5);
+
+    --color-secondary: #00e0ff;     /* Яркий циан */
+    --color-accent-purple: #9b59b6; /* Фиолетовый для градиента */
+
+    --color-text: #e0e0e0;
+    --color-text-muted: #a0a0a0;
+    --color-heading: #ffffff;
+
+    --shadow-glow: 0 0 15px var(--color-primary-glow);
+
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+
+    --container-width: 1200px;
+}
+
+/* 3. Базовые стили и сброс */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+/* ... */
+body {
+    /* ... */
+    /* ПРОЗРАЧНОСТЬ ФОНА:
+      Значение 0.9 было 0.97. Чем оно ниже, тем виднее фоновое изображение.
+      (0.9 = 90% затемнение, 0.85 = 85% затемнение)
+    */
+    background: linear-gradient(rgba(10, 11, 26, 0.9), rgba(10, 11, 26, 0.9)),
+                url('../assets/bg/main-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+/* ... */
+
+img, picture, svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--color-primary);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.4rem; }
+p {
+    margin-bottom: 1rem;
+    color: var(--color-text-muted);
+}
+ul { list-style: none; }
+
+/* 4. Утилиты */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.text-center {
+    text-align: center;
+}
+.section {
+    padding: 4rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-title {
+    margin-bottom: 0.5rem;
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    text-transform: none;
+}
+/* Декоративные линии */
+.section-decorator {
+    width: 100px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 1rem auto 0;
+    box-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+/* 5. Компоненты */
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all var(--transition-speed);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-primary {
+    background: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.btn-primary:hover {
+    background: var(--color-primary);
+    color: var(--color-dark-bg);
+    box-shadow: var(--shadow-glow);
+}
+.btn-gradient {
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent-purple));
+    color: var(--color-heading);
+    border: none;
+}
+.btn-gradient:hover {
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- Карточки --- */
+.card-glow {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    box-shadow: var(--shadow-glow);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    backdrop-filter: blur(5px);
+    transition: all var(--transition-speed);
+    /* height: 100%; Убрано, чтобы блоки были разной высоты */
+}
+.card-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px var(--color-primary-glow);
+}
+.card-title {
+    color: var(--color-heading);
+}
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+}
+.icon-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px var(--color-primary-glow));
+}
+.icon-svg-small {
+    width: 40px;
+    height: 40px;
+    opacity: 0.5;
+}
+
+/* --- Стилизованный список (для about.html) --- */
+.styled-list {
+    list-style: none;
+    padding-left: 0;
+}
+.styled-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+}
+.styled-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* --- Сетка --- */
+.grid-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+.columns-2 { grid-template-columns: repeat(2, 1fr); }
+.columns-3 { grid-template-columns: repeat(3, 1fr); }
+.columns-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* --- Шапка (Header) --- */
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 11, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+.logo:hover {
+    color: var(--color-heading);
+}
+.logo-img {
+    height: 40px;
+    width: 40px;
+    background: var(--color-secondary);
+    border-radius: 4px;
+    padding: 5px;
+}
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+}
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.5rem 0;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width var(--transition-speed);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+/* --- Бургер-меню --- */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+    padding: 0.5rem;
+}
+.burger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--color-heading);
+    margin: 5px 0;
+    transition: all 0.4s ease;
+}
+
+/* --- Подвал (Footer) --- */
+.footer {
+    background-color: #05060d;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid rgba(255, 102, 0, 0.3);
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.footer-column h4 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+.footer-column p {
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    word-break: break-word; /* Для email */
+}
+.footer-column .slogan {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-top: 1rem;
+}
+.footer-nav li {
+    margin-bottom: 0.5rem;
+}
+.footer-nav a {
+    color: var(--color-text-muted);
+}
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
+.social-links-footer a {
+    display: inline-block;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+/* 6. Стили для страниц */
+
+/* --- Главная (index.html) --- */
+.hero {
+    height: 90vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+.hero-content {
+    max-width: 800px;
+}
+.hero-title {
+    font-size: 3.5rem;
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+}
+.social-links-hero {
+    margin-top: 2rem;
+}
+.social-links-hero .slogan {
+    color: var(--color-primary);
+    margin: 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* --- О Компании (about.html) --- */
+.card-history {
+    text-align: center;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+}
+.card-history h3 {
+    color: var(--color-secondary);
+}
+
+/* --- Услуги (services.html) --- */
+.card-service-dark {
+    background: var(--color-card-bg-dark);
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+.card-service-dark:hover {
+    box-shadow: 0 0 25px rgba(0, 224, 255, 0.5);
+}
+.card-service-dark .card-icon-bottom {
+    margin-top: auto; /* Прижимает иконку к низу */
+    padding-top: 1rem;
+}
+
+/* --- Автопарк (machines.html) --- */
+
+/* НОВЫЙ СТИЛЬ для центрированного блока */
+.text-summary-block {
+    max-width: 800px; /* Ограничиваем ширину */
+    margin: 0 auto 2rem auto; /* Центрируем и добавляем отступ */
+    text-align: center; /* Центрируем текст внутри */
+}
+.text-summary-block h3 {
+    color: var(--color-primary);
+}
+.text-summary-block p {
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+.text-summary-block ul {
+    display: inline-block; /* Позволяет списку быть по центру */
+    text-align: left; /* Но сам текст в списке - по левому краю */
+    margin-top: 1rem;
+    padding-left: 0;
+}
+.text-summary-block li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.text-summary-block li::before {
+    /* Галочка, как на скриншоте */
+    content: '✓';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+.text-summary-block li strong {
+    color: var(--color-text);
+}
+
+
+/* Блоки для техники */
+.fleet-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    margin-bottom: 2rem; /* Отступ между блоками */
+}
+.fleet-featured-img img {
+    max-height: 400px;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));
+}
+.fleet-featured-desc h3 {
+    color: var(--color-primary);
+}
+.fleet-featured-desc ul {
+    list-style: none;
+    padding-left: 0;
+}
+.fleet-featured-desc li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.fleet-featured-desc li::before {
+    content: '✓';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+}
+.fleet-featured-desc li strong {
+    color: var(--color-text);
+}
+
+/* Класс для чередования */
+.fleet-featured-alt .fleet-featured-img {
+    order: 2; /* Картинка уходит вправо */
+}
+.fleet-featured-alt .fleet-featured-desc {
+    order: 1; /* Описание уходит влево */
+}
+
+
+/* --- Команда (team.html) --- */
+.card-team {
+    text-align: center;
+    padding: 0;
+}
+.card-team-img {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+.card-team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.card-team-name {
+    margin-top: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
+}
+.card-team-title {
+    color: var(--color-text);
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.card-team-social {
+    padding: 1.5rem 0;
+}
+.card-team-social a {
+    font-size: 1.2rem;
+    margin: 0 0.75rem;
+    color: var(--color-text-muted);
+}
+.card-team-social a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- Контакты (contact.html) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: var(--shadow-glow);
+}
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.contact-details-card p {
+    margin-bottom: 0.5rem;
+}
+.social-links-contact a {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: var(--color-text-muted);
+}
+.office-map-card {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+    min-height: 400px;
+}
+.office-map-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+}
+
+/* --- Галерея (gallery.html Lightbox) --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9990;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.5s;
+}
+.lightbox.active {
+    display: block;
+}
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    height: auto;
+    max-height: 80vh;
+    animation: zoomIn 0.5s;
+}
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 9991;
+}
+.lightbox-close:hover {
+    color: #bbb;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes zoomIn {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+}
+
+/* 7. Адаптивность */
+
+@media (max-width: 1024px) {
+    .columns-3 { grid-template-columns: 1fr 1fr; }
+    .columns-4 { grid-template-columns: 1fr 1fr; }
+    .fleet-featured { grid-template-columns: 1fr; }
+
+    /* Сброс чередования для планшетов */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .office-map-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    .columns-2,
+    .columns-3,
+    .columns-4 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Сброс чередования для мобильных (на всякий случай) */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+
+    /* Мобильное меню */
+    .nav {
+        position: fixed;
+        top: 80px; /* Под шапкой */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--color-dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 1001;
+    }
+    .nav.active {
+        transform: translateX(0);
+    }
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    .nav-link { font-size: 1.2rem; }
+
+    .burger { display: block; }
+    /* Анимация бургера в "крестик" */
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/*
+ * ДОПОЛНЕНИЯ ДЛЯ СТРАНИЦЫ 'machines.html' (Таблица)
+ */
+
+/* Стили для таблицы */
+.table-container {
+    padding: 0; /* Убираем внутренний отступ, чтобы таблица была во всю ширину */
+    overflow-x: auto; /* Добавляем горизонтальный скролл на мобильных */
+}
+
+.tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tech-table th,
+.tech-table td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 102, 0, 0.2); /* Тонкая оранжевая линия */
+    white-space: nowrap; /* Запрещаем перенос строк */
+}
+
+.tech-table th {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    white-space: normal; /* Разрешаем перенос в заголовках */
+}
+
+.tech-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.tech-table tbody tr:hover {
+    background-color: var(--color-card-bg-dark); /* Подсветка при наведении */
+}
+
+.tech-table td:first-child {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* Стили для статусов */
+.status-ok {
+    color: var(--color-secondary); /* Ярко-голубой */
+}
+
+.status-repair {
+    color: #ffcc00; /* Желтый для "требуется ремонт" */
+}
+
+/* Адаптивность для списка */
+@media (max-width: 767px) {
+    .fleet-featured-desc li::before {
+        /* На мобильных смещаем галочку, чтобы не вылезала */
+        left: 0.25rem;
+    }
+    .text-summary-block {
+        text-align: left;
+    }
+    .text-summary-block ul {
+        display: block;
+    }
+}
+/*
+ * CSS для футуристичного сайта КФ "АҚ БЕРЕН"
+ * (На основе JPEG-макетов)
+ */
+
+/* 1. Шрифты (подключены в HTML) */
+
+/* 2. Переменные :root */
+:root {
+    --font-heading: 'Exo 2', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --color-dark-bg: #0a0b1a;       /* Очень темный синий */
+    --color-card-bg: rgba(15, 20, 40, 0.5); /* Полупрозрачный темный */
+    --color-card-bg-dark: rgba(10, 11, 26, 0.7); /* Еще темнее для услуг */
+
+    --color-primary: #ff6600;       /* Яркий оранжевый */
+    --color-primary-glow: rgba(255, 102, 0, 0.5);
+
+    --color-secondary: #00e0ff;     /* Яркий циан */
+    --color-accent-purple: #9b59b6; /* Фиолетовый для градиента */
+
+    --color-text: #e0e0e0;
+    --color-text-muted: #a0a0a0;
+    --color-heading: #ffffff;
+
+    --shadow-glow: 0 0 15px var(--color-primary-glow);
+
+    --border-radius: 8px;
+    --transition-speed: 0.3s ease;
+
+    --container-width: 1200px;
+}
+
+/* 3. Базовые стили и сброс */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-dark-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+
+    /* РАЗРАБОТЧИКУ: Замените 'assets/bg/main-bg.jpg' на фон из макетов */
+    background: linear-gradient(rgba(10, 11, 26, 0.9), rgba(10, 11, 26, 0.9)),
+                url('../assets/bg/main-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+img, picture, svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--color-primary);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.4rem; }
+p {
+    margin-bottom: 1rem;
+    color: var(--color-text-muted);
+}
+ul { list-style: none; }
+
+/* 4. Утилиты */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.text-center {
+    text-align: center;
+}
+.section {
+    padding: 4rem 0;
+}
+/* Убираем верхний padding у первой секции, чтобы она была ближе к шапке */
+main .section:first-child {
+    padding-top: 2rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-title {
+    margin-bottom: 0.5rem;
+}
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    text-transform: none;
+}
+/* Декоративные линии */
+.section-decorator {
+    width: 100px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 1rem auto 0;
+    box-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+/* 5. Компоненты */
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all var(--transition-speed);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-primary {
+    background: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.btn-primary:hover {
+    background: var(--color-primary);
+    color: var(--color-dark-bg);
+    box-shadow: var(--shadow-glow);
+}
+.btn-gradient {
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent-purple));
+    color: var(--color-heading);
+    border: none;
+}
+.btn-gradient:hover {
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- Карточки --- */
+.card-glow {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    box-shadow: var(--shadow-glow);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    backdrop-filter: blur(5px);
+    transition: all var(--transition-speed);
+}
+.card-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px var(--color-primary-glow);
+}
+.card-title {
+    color: var(--color-heading);
+}
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+}
+.icon-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px var(--color-primary-glow));
+}
+.icon-svg-small {
+    width: 40px;
+    height: 40px;
+    opacity: 0.5;
+}
+
+/* --- Стилизованный список (для about.html) --- */
+.styled-list {
+    list-style: none;
+    padding-left: 0;
+}
+.styled-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+}
+.styled-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* --- Сетка --- */
+.grid-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+.columns-2 { grid-template-columns: repeat(2, 1fr); }
+.columns-3 { grid-template-columns: repeat(3, 1fr); }
+.columns-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* --- Шапка (Header) --- */
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 11, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+}
+.logo:hover {
+    color: var(--color-heading);
+}
+.logo-img {
+    height: 40px;
+    width: 40px;
+    background: var(--color-secondary);
+    border-radius: 4px;
+    padding: 5px;
+}
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+}
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.5rem 0;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width var(--transition-speed);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+/* --- Бургер-меню --- */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+    padding: 0.5rem;
+}
+.burger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--color-heading);
+    margin: 5px 0;
+    transition: all 0.4s ease;
+}
+
+/* --- Подвал (Footer) --- */
+.footer {
+    background-color: #05060d;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid rgba(255, 102, 0, 0.3);
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.footer-column h4 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+.footer-column p {
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    word-break: break-word; /* Для email */
+}
+.footer-column .slogan {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-top: 1rem;
+}
+.footer-nav li {
+    margin-bottom: 0.5rem;
+}
+.footer-nav a {
+    color: var(--color-text-muted);
+}
+.footer-nav a:hover {
+    color: var(--color-primary);
+}
+.social-links-footer a {
+    display: inline-block;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+/* 6. Стили для страниц */
+
+/* --- Главная (index.html) --- */
+.hero {
+    height: 90vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+.hero-content {
+    max-width: 800px;
+}
+.hero-title {
+    font-size: 3.5rem;
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: 2rem;
+}
+.social-links-hero {
+    margin-top: 2rem;
+}
+.social-links-hero .slogan {
+    color: var(--color-primary);
+    margin: 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* --- О Компании (about.html) --- */
+.card-history {
+    text-align: center;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+}
+.card-history h3 {
+    color: var(--color-secondary);
+}
+
+/* --- Услуги (services.html) --- */
+.card-service-dark {
+    background: var(--color-card-bg-dark);
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+.card-service-dark:hover {
+    box-shadow: 0 0 25px rgba(0, 224, 255, 0.5);
+}
+.card-service-dark .card-icon-bottom {
+    margin-top: auto; /* Прижимает иконку к низу */
+    padding-top: 1rem;
+}
+
+/* --- Автопарк (machines.html) --- */
+
+/* СТИЛЬ для центрированного блока */
+.text-summary-block {
+    max-width: 800px; /* Ограничиваем ширину */
+    margin: 0 auto 2rem auto; /* Центрируем и добавляем отступ */
+    text-align: center; /* Центрируем текст внутри */
+}
+.text-summary-block h3 {
+    color: var(--color-primary);
+}
+.text-summary-block p {
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+.text-summary-block ul {
+    display: inline-block; /* Позволяет списку быть по центру */
+    text-align: left; /* Но сам текст в списке - по левому краю */
+    margin-top: 1rem;
+    padding-left: 0;
+}
+.text-summary-block li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.text-summary-block li::before {
+    /* Галочка, как на скриншоте */
+    content: '✓';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+.text-summary-block li strong {
+    color: var(--color-text);
+}
+
+
+/* Блоки для техники */
+.fleet-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    margin-bottom: 2rem; /* Отступ между блоками */
+}
+.fleet-featured-img img {
+    max-height: 300px;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));
+}
+.fleet-featured-desc h3 {
+    color: var(--color-primary);
+}
+.fleet-featured-desc ul {
+    list-style: none;
+    padding-left: 0;
+}
+.fleet-featured-desc li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+.fleet-featured-desc li::before {
+    content: '✓';
+    color: var(--color-primary);
+    position: absolute;
+    left: 0;
+}
+.fleet-featured-desc li strong {
+    color: var(--color-text);
+}
+
+/* Класс для чередования */
+.fleet-featured-alt .fleet-featured-img {
+    order: 2; /* Картинка уходит вправо */
+}
+.fleet-featured-alt .fleet-featured-desc {
+    order: 1; /* Описание уходит влево */
+}
+
+/* Стили для статусов */
+.status-ok {
+    color: var(--color-secondary); /* Ярко-голубой */
+}
+.status-repair {
+    color: #ffcc00; /* Желтый для "требуется ремонт" */
+}
+
+
+/* --- Команда (team.html) --- */
+.card-team {
+    text-align: center;
+    padding: 0;
+}
+.card-team-img {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+.card-team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.card-team-name {
+    margin-top: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
+}
+.card-team-title {
+    color: var(--color-text);
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.card-team-social {
+    padding: 1.5rem 0;
+}
+.card-team-social a {
+    font-size: 1.2rem;
+    margin: 0 0.75rem;
+    color: var(--color-text-muted);
+}
+.card-team-social a:hover {
+    color: var(--color-secondary);
+}
+
+/* --- Контакты (contact.html) --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: var(--shadow-glow);
+}
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.contact-details-card p {
+    margin-bottom: 0.5rem;
+}
+.social-links-contact a {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: var(--color-text-muted);
+}
+.office-map-card {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+    min-height: 400px;
+}
+.office-map-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+}
+
+/* --- Галерея (gallery.html Lightbox) --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9990;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.5s;
+}
+.lightbox.active {
+    display: block;
+}
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    height: auto;
+    max-height: 80vh;
+    animation: zoomIn 0.5s;
+}
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 9991;
+}
+.lightbox-close:hover {
+    color: #bbb;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes zoomIn {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+}
+
+/* 7. Адаптивность */
+
+@media (max-width: 1024px) {
+    .columns-3 { grid-template-columns: 1fr 1fr; }
+    .columns-4 { grid-template-columns: 1fr 1fr; }
+    .fleet-featured { grid-template-columns: 1fr; }
+
+    /* Сброс чередования для планшетов */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .office-map-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    .columns-2,
+    .columns-3,
+    .columns-4 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Сброс чередования для мобильных (на всякий случай) */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+
+    .fleet-featured-desc li::before {
+        /* На мобильных смещаем галочку, чтобы не вылезала */
+        left: 0.25rem;
+    }
+    .text-summary-block {
+        text-align: left;
+    }
+    .text-summary-block ul {
+        display: block;
+    }
+
+    /* Мобильное меню */
+    .nav {
+        position: fixed;
+        top: 80px; /* Под шапкой */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--color-dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 1001;
+    }
+    .nav.active {
+        transform: translateX(0);
+    }
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    .nav-link { font-size: 1.2rem; }
+
+    .burger { display: block; }
+    /* Анимация бургера в "крестик" */
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/*
+ * ДОПОЛНЕНИЯ ДЛЯ 'team.html' (Новые стили)
+ */
+
+/* Заголовок для категорий сотрудников */
+.team-category-title {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-primary-glow);
+}
+.team-grid-simple {
+    gap: 1rem; /* Меньший отступ для компактных карточек */
+}
+
+/* Компактная карточка сотрудника */
+.card-team-simple {
+    padding: 1.5rem;
+    text-align: center;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 10px rgba(0, 224, 255, 0.2);
+}
+.card-team-simple:hover {
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.4);
+}
+.card-team-simple h4 {
+    color: var(--color-heading);
+    margin: 0;
+    font-size: 1.1rem;
+    text-transform: none; /* Убираем uppercase */
+}
+.card-team-simple p {
+    color: var(--color-secondary);
+    margin: 0.25rem 0 0 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+/*
+ * ДОПОЛНЕНИЯ ДЛЯ 'team.html' (Новые стили)
+ */
+
+/* Заголовок для категорий сотрудников */
+.team-category-title {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-primary-glow);
+}
+.team-grid-simple {
+    gap: 1rem; /* Меньший отступ для компактных карточек */
+}
+
+/* Компактная карточка сотрудника */
+.card-team-simple {
+    padding: 1.5rem;
+    text-align: center;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 10px rgba(0, 224, 255, 0.2);
+    display: flex; /* Для выравнивания кнопки внизу */
+    flex-direction: column; /* Элементы друг под другом */
+    justify-content: space-between; /* Распределить контент */
+}
+.card-team-simple:hover {
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.4);
+}
+.card-team-simple h4 {
+    color: var(--color-heading);
+    margin: 0;
+    font-size: 1.1rem;
+    text-transform: none; /* Убираем uppercase */
+}
+.card-team-simple p {
+    color: var(--color-secondary);
+    margin: 0.25rem 0 0 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+/* Стили для карточки вакансии */
+.card-vacancy h4 {
+    color: var(--color-primary); /* Оранжевый заголовок */
+}
+.card-vacancy p {
+    color: var(--color-text); /* Белый текст */
+    margin-bottom: 1rem; /* Отступ перед кнопкой */
+}
+.card-vacancy .btn {
+    margin-top: auto; /* Прижать кнопку к низу */
+    align-self: center; /* Центрировать кнопку */
+}
+/* --- Изменения для team.html на мобильных --- */
+.team-grid-simple {
+    grid-template-columns: 1fr 1fr; /* Делаем 2 колонки вместо одной */
+    /* Или можно попробовать так для автоматической подгонки: */
+    /* grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); */
+}
+
+.card-team-simple h4 {
+    font-size: 1rem; /* Чуть уменьшим шрифт ФИО */
+}
+
+.card-team-simple p {
+    font-size: 0.85rem; /* Чуть уменьшим шрифт должности */
+}
+/* --- Адаптивность для мобильных (max-width: 767px) --- */
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    /* --- ИЗМЕНЕНИЯ ДЛЯ СОХРАНЕНИЯ КОЛОНОК НА МОБИЛЬНЫХ --- */
+
+    /* Основные сетки (услуги, история и т.д.) - делаем 2 колонки */
+    .columns-2,
+    .columns-3,
+    .columns-4 {
+        grid-template-columns: 1fr 1fr; /* Было: 1fr */
+    }
+
+    /* Сетка новостей - делаем 2 колонки, но featured остается сверху */
+    .news-grid {
+        grid-template-columns: 1fr 1fr; /* Было: 1fr */
+        /* Убираем старую area-разметку для мобильных */
+        grid-template-areas:
+            "featured featured" /* Главная новость на всю ширину */
+            "item2 item3"
+            "item4 item5";
+    }
+    .news-featured { flex-direction: row; text-align: left; } /* Возвращаем горизонтальный вид */
+
+    /* Сетка техники - делаем 1 колонку, т.к. блоки большие */
+    .fleet-featured {
+        grid-template-columns: 1fr; /* Оставляем 1 колонку для читаемости */
+    }
+    /* Убираем чередование для мобильных */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc {
+        order: unset;
+    }
+    .fleet-featured-desc li::before {
+        left: 0.25rem;
+    }
+    .text-summary-block {
+        text-align: left;
+    }
+    .text-summary-block ul {
+        display: block;
+    }
+
+    /* Сетка команды - делаем 2 колонки */
+    .team-grid-simple {
+        grid-template-columns: 1fr 1fr; /* Было: 1fr */
+    }
+    .card-team-simple h4 { font-size: 1rem; }
+    .card-team-simple p { font-size: 0.85rem; }
+
+    /* Сетка контактов - делаем 1 колонку */
+    .contact-grid {
+        grid-template-columns: 1fr; /* Оставляем 1 колонку */
+    }
+    .office-map-card {
+        grid-template-columns: 1fr; /* Оставляем 1 колонку */
+    }
+
+    /* --- Конец ИЗМЕНЕНИЙ для колонок --- */
+
+
+    /* Мобильное меню (оставляем как было) */
+    .nav {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--color-dark-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 1001;
+    }
+    .nav.active {
+        transform: translateX(0);
+    }
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    .nav-link { font-size: 1.2rem; }
+
+    .burger { display: block; }
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/* --- Адаптивность для мобильных (max-width: 767px) --- */
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    /* --- ГЛОБАЛЬНЫЕ ИЗМЕНЕНИЯ: ДВЕ КОЛОНКИ ДЛЯ ВСЕХ СЕТОК --- */
+
+    /* Основные сетки (услуги, история, инженеры и т.д.) */
+    .columns-2,
+    .columns-3,
+    .columns-4,
+    .team-grid-simple, /* Сетка команды */
+    .fleet-featured, /* Сетка техники */
+    .contact-grid, /* Сетка контактов (форма + детали) */
+    .office-map-card /* Карта + адрес */ {
+        grid-template-columns: 1fr 1fr; /* Устанавливаем ДВЕ колонки */
+        gap: 1rem; /* Уменьшаем отступ между колонками */
+    }
+
+    /* Сетка новостей - особая настройка */
+    .news-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        grid-template-areas:
+            "featured featured" /* Главная новость сверху */
+            "item2 item3"
+            "item4 item5";
+    }
+    .news-featured { flex-direction: row; text-align: left; }
+
+    /* --- Стили для адаптации контента под 2 колонки --- */
+
+    /* Уменьшаем шрифты и отступы в блоках техники */
+    .fleet-featured { padding: 0.75rem; } /* Уменьшаем паддинг блока */
+    .fleet-featured-img img { max-height: 200px; } /* Уменьшаем фото */
+    .fleet-featured-desc h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .fleet-featured-desc p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.4; }
+    .fleet-featured-desc li { font-size: 0.8rem; margin-bottom: 0.25rem; padding-left: 1rem; }
+    .fleet-featured-desc li::before { left: 0.15rem; top: 1px; }
+    /* Убираем чередование для техники */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc { order: unset; }
+
+    /* Уменьшаем шрифты в компактных карточках команды */
+    .card-team-simple { padding: 1rem; }
+    .card-team-simple h4 { font-size: 0.95rem; }
+    .card-team-simple p { font-size: 0.8rem; }
+
+    /* Уменьшаем шрифты в блоке контактов */
+     .contact-details-card p, .contact-details-card a { font-size: 0.9rem;}
+     .office-map-desc p { font-size: 0.9rem;}
+
+    /* --- КОНЕЦ ГЛОБАЛЬНЫХ ИЗМЕНЕНИЙ --- */
+
+
+    /* Мобильное меню (оставляем как было) */
+    .nav {
+        position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px);
+        background: var(--color-dark-bg); flex-direction: column; justify-content: center;
+        align-items: center; transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); z-index: 1001;
+    }
+    .nav.active { transform: translateX(0); }
+    .nav-list { flex-direction: column; text-align: center; gap: 2rem; }
+    .nav-link { font-size: 1.2rem; }
+    .burger { display: block; }
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* Подвал (оставляем как было) */
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/* --- Адаптивность для мобильных (max-width: 767px) --- */
+@media (max-width: 767px) {
+    html { font-size: 15px; }
+
+    h1, .hero-title { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+
+    /* --- ГЛОБАЛЬНЫЕ ИЗМЕНЕНИЯ: КОМПРОМИССНЫЙ ВАРИАНТ --- */
+
+    /* Основные сетки (услуги, история, инженеры и т.д.) - ДВЕ КОЛОНКИ */
+    .columns-2,
+    .columns-3,
+    .columns-4,
+    .team-grid-simple, /* Сетка команды */
+    .contact-grid, /* Сетка контактов (форма + детали) */
+    .office-map-card /* Карта + адрес */ {
+        grid-template-columns: 1fr 1fr; /* Устанавливаем ДВЕ колонки */
+        gap: 1rem; /* Уменьшаем отступ между колонками */
+    }
+
+    /* Сетка новостей - ДВЕ КОЛОНКИ, но featured сверху */
+    .news-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        grid-template-areas:
+            "featured featured"
+            "item2 item3"
+            "item4 item5";
+    }
+    .news-featured { flex-direction: row; text-align: left; }
+
+    /* !!! Сетка техники - ОДНА КОЛОНКА для читаемости !!! */
+    .fleet-featured {
+        grid-template-columns: 1fr; /* Возвращаем одну колонку */
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    .fleet-featured-img img { max-height: 300px; }
+    /* Возвращаем стандартные размеры шрифтов для техники */
+    .fleet-featured-desc h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+    .fleet-featured-desc p { font-size: 1rem; margin-bottom: 1rem; line-height: 1.6; }
+    .fleet-featured-desc li { font-size: 0.95rem; margin-bottom: 0.5rem; padding-left: 1.5rem; }
+    .fleet-featured-desc li::before { left: 0; top: 0; }
+    /* Убираем чередование для техники */
+    .fleet-featured-alt .fleet-featured-img,
+    .fleet-featured-alt .fleet-featured-desc { order: unset; }
+
+
+    /* --- Стили для адаптации контента под 2 колонки (где это применимо) --- */
+    /* Уменьшаем шрифты в компактных карточках команды */
+    .card-team-simple { padding: 1rem; }
+    .card-team-simple h4 { font-size: 0.95rem; }
+    .card-team-simple p { font-size: 0.8rem; }
+    /* Уменьшаем шрифты в блоке контактов */
+     .contact-details-card p, .contact-details-card a { font-size: 0.9rem;}
+     .office-map-desc p { font-size: 0.9rem;}
+
+    /* --- КОНЕЦ ГЛОБАЛЬНЫХ ИЗМЕНЕНИЙ --- */
+
+
+    /* Мобильное меню (оставляем как было) */
+    .nav {
+        position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px);
+        background: var(--color-dark-bg); flex-direction: column; justify-content: center;
+        align-items: center; transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); z-index: 1001;
+    }
+    .nav.active { transform: translateX(0); }
+    .nav-list { flex-direction: column; text-align: center; gap: 2rem; }
+    .nav-link { font-size: 1.2rem; }
+    .burger { display: block; }
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* Подвал (оставляем как было) */
+    .footer-content { grid-template-columns: 1fr; text-align: center; }
+    .social-links-footer { text-align: center; }
+}
+/* --- Сетка техники - УПРОЩАЕМ до компактных карточек --- */
+.fleet-featured {
+    grid-template-columns: 1fr 1fr; /* Снова делаем 2 колонки для карточек */
+    gap: 1rem;
+    padding: 0; /* Убираем внутренний отступ карточки */
+    margin-bottom: 1rem; /* Отступ между карточками */
+    align-items: stretch; /* Выравниваем высоту карточек */
+    background: none; /* Убираем фон самой карточки-обертки */
+    border: none; /* Убираем рамку карточки-обертки */
+    box-shadow: none; /* Убираем тень карточки-обертки */
+    backdrop-filter: none; /* Убираем блюр */
+}
+.fleet-featured:hover {
+    transform: none; /* Отключаем ховер-эффект */
+    box-shadow: none;
+}
+
+/* Стилизуем изображение как основную часть карточки */
+.fleet-featured-img {
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Обрезаем изображение по рамке */
+    border: 1px solid var(--color-primary); /* Добавляем рамку */
+    box-shadow: var(--shadow-glow); /* Добавляем тень */
+    background: var(--color-card-bg); /* Добавляем фон */
+    padding: 0.5rem; /* Небольшой отступ внутри */
+    transition: all var(--transition-speed);
+}
+.fleet-featured-img:hover {
+     transform: translateY(-3px);
+     box-shadow: 0 5px 20px var(--color-primary-glow);
+}
+.fleet-featured-img img {
+    max-height: 180px; /* Уменьшаем высоту фото */
+    border-radius: calc(var(--border-radius) - 0.5rem); /* Скругляем углы фото */
+}
+
+/* Скрываем полное описание */
+.fleet-featured-desc {
+    display: none;
+}
+
+/* Добавляем заголовок под фото (если нужно) - опционально */
+/* Если хотите название под фото, раскомментируйте это:
+.fleet-featured-img::after {
+    content: attr(data-title);
+    display: block;
+    text-align: center;
+    padding: 0.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+*/
+/* И добавьте data-title="Название Машины" в HTML к .fleet-featured-img */
+
+
+/* Убираем чередование */
+.fleet-featured-alt .fleet-featured-img,
+.fleet-featured-alt .fleet-featured-desc {
+    order: unset;
+}
